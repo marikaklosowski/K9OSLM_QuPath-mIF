@@ -39,9 +39,9 @@ Replace the `/path/to/` placeholders in the GitHub copies before full analysis. 
 | CD3, Iba1, MAC387 and Anuclear | A separate single threshold for each classifier, based on mean intensity across the whole cell |
 | GranzymeB | A single threshold based on the maximum pixel intensity within the whole cell |
 
-The **Granzyme B positivity threshold** was the only difference between the Batch 1 and Batch 2 composite phenotype classifiers (`All_batch1.json` and `All_batch2.json`). Granzyme B staining performance differed between batches, so each batch used its own cutoff. All other classifiers and analysis steps were the same across batches.
+In this analysis, the **Granzyme B positivity threshold** was the only difference between the Batch 1 and Batch 2 composite phenotype classifiers (`All_batch1.json` and `All_batch2.json`). Granzyme B staining performance differed between batches, so each batch used its own cutoff. All other classifiers and analysis steps were the same across batches.
 
-The automated detection scripts use `Anuclear` separately to remove anuclear detections before phenotyping. The existing-detections scripts skip this step. Both workflows use the project’s FAP classifier (`FAP_ML3` by default) to identify FAP-positive cells for the density map.
+The automated detection scripts use `Anuclear` separately to remove anuclear detections based on a DAPI intensity threshold cutoff before phenotyping. The existing-detections scripts skip this step since these scripts are intended for instances where InstanSeg cell detection does not perform well and standard watershed nuclear detection that already incorporates a DAPI intensity threshold is used. Both workflows use the project’s FAP classifier (`FAP_ML3` by default) to identify FAP-positive cells (regardless of other marker expression) for the density map.
 
 ## 3. Run the analysis
 
