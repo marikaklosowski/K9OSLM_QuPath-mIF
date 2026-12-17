@@ -1,6 +1,6 @@
 # Canine osteosarcoma lung metastases · multiplex immunofluorescence in QuPath
 
-These four Groovy scripts quantify cell phenotypes and fibroblast activation protein (FAP) in canine osteosarcoma lung metastases. They generate FAP density maps, partition tumor regions into FAP-high and FAP-low areas, compare the neoplastic edge with the core, and combine regional results across images in a QuPath project.
+These four Groovy scripts quantify immune cell populations and fibroblast activation protein (FAP) in canine osteosarcoma lung metastases. They generate FAP density maps, partition tumor regions into FAP-high and FAP-low areas, compare the neoplastic edge with the core, and combine regional results across images in a QuPath project. RUNX2 was included as a osteosarcoma tumor cell marker based on this publication describing its use for distinguishing osteosarcoma from other canine primary bone tumors (Barger et al. Vet Pathol. 2022. doi: 10.1177/03009858221083035) but should be interpreted with caution as a tumor-specific marker due to its potential for also labeling some T cell subsets and lung epithelium. 
 
 **Tested environment:** QuPath 0.7.0 on macOS with the InstanSeg extension 0.1.7 for automated detection. The repository contains the scripts and this guide. Images, project data, trained classifiers, model weights and analysis results are external inputs or outputs.
 
