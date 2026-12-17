@@ -29,6 +29,20 @@ For a full analysis, use a calibrated, multichannel fluorescence image in a QuPa
 
 Replace the `/path/to/` placeholders in the GitHub copies before full analysis. Preview, regional update and export modes bypass the classifier and model setup. Keep the cellular measurement resolution at 1.00 µm per pixel for compatibility with the trained classifiers and saved measurement names.
 
+### Classifiers and batch differences
+
+**Define and validate your own classifiers on images representative of your dataset.** The study classifiers are not included in this repository. Train the machine learning models and select intensity thresholds using your own images. Check each marker’s performance across acquisition batches before applying a shared threshold.
+
+| Classifier | Method used in this study |
+|---|---|
+| FAP and RUNX2 | A separate trained machine learning classifier for each marker |
+| CD3, Iba1, MAC387 and Anuclear | A separate single threshold for each classifier, based on mean intensity across the whole cell |
+| GranzymeB | A single threshold based on the maximum pixel intensity within the whole cell |
+
+The **Granzyme B positivity threshold** was the only difference between the Batch 1 and Batch 2 composite phenotype classifiers (`All_batch1.json` and `All_batch2.json`). Granzyme B staining performance differed between batches, so each batch used its own cutoff. All other classifiers and analysis steps were the same across batches.
+
+The automated detection scripts use `Anuclear` separately to remove anuclear detections before phenotyping. The existing-detections scripts skip this step. Both workflows use the project’s FAP classifier (`FAP_ML3` by default) to identify FAP-positive cells for the density map.
+
 ## 3. Run the analysis
 
 For a new image, use the detection script with these defaults. The existing-detections scripts use the same switches.
